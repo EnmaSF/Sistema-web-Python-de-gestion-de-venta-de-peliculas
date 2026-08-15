@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Admin</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="card">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="width: 150px;
+             height: auto; display: block; margin: 0 auto;">
+            <h1>REGISTRO</h1>
+            <form method="post">
+                <input type="text" name="nombre" placeholder="Nombre Completo" required>
+                <input type="text" name="dni" placeholder="DNI" maxlength="8" pattern="\d{8}" required>
+                <input type="text" name="telefono" placeholder="Teléfono" maxlength="9" pattern="\d{9}" required>
+                <input type="email" name="correo" placeholder="Correo Electrónico" required>
+                <input type="text" name="username" placeholder="Nombre de Usuario" required>
+                <input type="password" name="password" placeholder="Contraseña" required>
+                <button type="submit">Registrar</button>
+            </form>
+            <br>
+            <a href="/">Volver al login</a>
+            <p class="mensaje"> {{ mensaje }} </p>
+        </div>
+    </div>
+</body>
+</html>

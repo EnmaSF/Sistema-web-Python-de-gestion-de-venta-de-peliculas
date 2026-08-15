@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Películas - Catálogo</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="contenedor">
+        
+        <div class="barra-usuario">
+            <span>Bienvenido <strong>{{ usuario_nombre }}</strong></span> | 
+            <a href="/logout" class="link-logout">Cerrar Sesión</a>
+        </div>
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo-sistema">
+        
+        <h1>Venta de Películas</h1>
+        
+        <div class="contenedor-boton-agregar">
+            <a class="btn-agregar" href="/agregar">Nueva Película +</a>
+        </div>
+
+        <div class="catalogo-contenedor">
+            {% for pelicula in peliculas %}
+            <div class="pelicula-card">
+                
+                <div class="card-poster-wrapper">
+                    {% if pelicula[5] %}
+                        <img class="card-poster" src="{{ pelicula[5] }}" alt="Póster de {{ pelicula[1] }}">
+                    {% else %}
+                        <img class="card-poster" src="/static/img/logo.png" alt="Sin Imagen">
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <div class="card-id">ID: #{{ pelicula[0] }}</div>
+                    <h3 class="card-titulo" title="{{ pelicula[1] }}">{{ pelicula[1] }}</h3>
+                    
+                    <div class="card-info-meta">
+                        <strong>Género:</strong> {{ pelicula[3] }}
+                    </div>
+                    <div class="card-info-meta">
+                        <strong>Duración:</strong> {{ pelicula[2] }}
+                    </div>
+                    
+                    <div class="card-precio">
+                        S/. {{ pelicula[4] }}
+                    </div>
+                </div>
+
+                <div class="card-acciones">
+                    <div class="btn-accion-wrap">
+                        <a class="editar-card" href="/editar/{{ pelicula[0] }}">Editar</a>
+                    </div>
+                    <div class="btn-accion-wrap">
+                        <a class="eliminar-card" href="/eliminar/{{ pelicula[0] }}" 
+                        onclick="return confirm('¿Seguro de eliminar esta película?')">
+                            Eliminar
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+        
+    </div>
+</body>
+</html>
